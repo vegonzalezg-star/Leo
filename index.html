@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA Space Center Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Starfield Background -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Navigation Header -->
+  <header class="navbar glass">
+    <div class="nav-brand">
+      <div class="nasa-badge">NASA</div>
+      <div class="brand-text">
+        <span class="brand-title">SPACE CENTER</span>
+        <span class="brand-sub">EXPLORER</span>
+      </div>
+    </div>
+
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="nav-links">
+      <button class="nav-btn active" data-section="inicio">Inicio</button>
+      <button class="nav-btn" data-section="galeria">Galería</button>
+      <button class="nav-btn" data-section="misiones">Misiones</button>
+      <button class="nav-btn" data-section="sistema-solar">Sistema Solar</button>
+      <button class="nav-btn" data-section="kennedy">Centro Kennedy</button>
+      <button class="nav-btn" data-section="lanzamientos">Lanzamientos</button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- 1. INICIO (DASHBOARD) -->
+    <section id="inicio" class="page-section active">
+      <div class="hero-banner glass">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/1280px-The_Earth_seen_from_Apollo_17.jpg"
+          alt="La Tierra vista desde el espacio - Apolo 17"
+          class="hero-img"
+          data-fallback-title="La Tierra desde el Espacio"
+          data-fallback-color="#0B3D91"
+        />
+        <div class="hero-overlay">
+          <span class="badge-accent">CENTRO DE CONTROL DE MISIONES</span>
+          <h1 class="hero-title">Explora el Centro Espacial de la NASA</h1>
+          <p class="hero-desc">
+            Descubre misiones históricas, imágenes reales del cosmos, recorridos por el Centro Espacial Kennedy y los próximos lanzamientos tripulados y robóticos.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="navigateTo('misiones')">Explorar Misiones</button>
+            <button class="btn-secondary" onclick="navigateTo('galeria')">Ver Galería Espacial</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Metrics -->
+      <div class="metrics-grid">
+        <div class="metric-card glass">
+          <div class="metric-icon blue">🚀</div>
+          <div class="metric-info">
+            <span class="metric-value">142</span>
+            <span class="metric-label">Misiones Activas</span>
+          </div>
+        </div>
+        <div class="metric-card glass">
+          <div class="metric-icon cyan">👨‍🚀</div>
+          <div class="metric-info">
+            <span class="metric-value">7</span>
+            <span class="metric-label">Astronautas en Órbita (ISS)</span>
+          </div>
+        </div>
+        <div class="metric-card glass">
+          <div class="metric-icon red">🛰️</div>
+          <div class="metric-info">
+            <span class="metric-value">24/7</span>
+            <span class="metric-label">Red del Espacio Profundo</span>
+          </div>
+        </div>
+        <div class="metric-card glass">
+          <div class="metric-icon gold">⏱️</div>
+          <div class="metric-info">
+            <span class="metric-value" id="hero-countdown">--d --h --m</span>
+            <span class="metric-label">Próximo Lanzamiento (Artemis II)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- APOD Section -->
+      <div class="apod-card glass">
+        <div class="apod-image-wrap">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Carina_Nebula_by_JWST.jpg/1280px-Carina_Nebula_by_JWST.jpg"
+            alt="Nebulosa de Carina captada por el Telescopio Espacial James Webb"
+            class="apod-img"
+            id="apod-img"
+            data-fallback-title="Nebulosa de Carina (JWST)"
+            data-fallback-color="#FC3D21"
+          />
+          <span class="apod-badge">IMAGEN ASTRONÓMICA DEL DÍA</span>
+        </div>
+        <div class="apod-content">
+          <span class="apod-date">Telescopio Espacial James Webb • NASA / ESA / CSA</span>
+          <h2>Acantilados Cósmicos de la Nebulosa de Carina</h2>
+          <p>
+            Esta impresionante imagen infrarroja revela viveros estelares y estrellas individuales previamente ocultas en la región de formación estelar NGC 3324, a unos 7.600 años luz de la Tierra. Los picos más altos alcanzan unos 7 años luz de altura.
+          </p>
+          <div class="apod-meta">
+            <div><strong>Distancia:</strong> ~7.600 años luz</div>
+            <div><strong>Instrumento:</strong> NIRCam (Infrarrojo cercano)</div>
+            <div><strong>Crédito:</strong> NASA, ESA, CSA, STScI</div>
+          </div>
+          <button class="btn-outline" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Carina_Nebula_by_JWST.jpg/1280px-Carina_Nebula_by_JWST.jpg', 'Acantilados Cósmicos de la Nebulosa de Carina', 'Telescopio Espacial James Webb', 'Esta imagen infrarroja revela regiones de formación estelar nunca antes vistas en NGC 3324. La intensa radiación ultravioleta y los vientos estelares esculpen esta cavidad gigante en el gas y polvo cósmico.')">
+            Ver en pantalla completa
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GALERÍA VISUAL -->
+    <section id="galeria" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Galería Visual del Espacio</h2>
+          <p class="section-subtitle">Fotografías reales de alta resolución captadas por misiones y telescopios de la NASA. Haz clic en cualquier imagen para abrir el visor.</p>
+        </div>
+        <div class="filter-bar" id="gallery-filters">
+          <button class="filter-btn active" data-filter="Todas">Todas</button>
+          <button class="filter-btn" data-filter="Planetas">Planetas</button>
+          <button class="filter-btn" data-filter="Galaxias">Galaxias</button>
+          <button class="filter-btn" data-filter="Misiones">Misiones</button>
+          <button class="filter-btn" data-filter="Astronautas">Astronautas</button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- 3. MISIONES Y NAVES -->
+    <section id="misiones" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Misiones y Naves Espaciales</h2>
+          <p class="section-subtitle">Explora las misiones más icónicas que han transformado nuestro entendimiento del universo.</p>
+        </div>
+        <div class="filter-bar" id="mission-filters">
+          <button class="filter-btn active" data-filter="Todas">Todas</button>
+          <button class="filter-btn" data-filter="Activa">Activa</button>
+          <button class="filter-btn" data-filter="Completada">Completada</button>
+          <button class="filter-btn" data-filter="Próxima">Próxima</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="missions-grid"></div>
+    </section>
+
+    <!-- 4. SISTEMA SOLAR INTERACTIVO -->
+    <section id="sistema-solar" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Tour Interactivo por el Sistema Solar</h2>
+          <p class="section-subtitle">Selecciona un cuerpo celeste para explorar sus datos científicos y las misiones de la NASA que lo han visitado.</p>
+        </div>
+      </div>
+
+      <div class="planet-selector" id="planet-selector"></div>
+      <div class="planet-detail glass" id="planet-detail"></div>
+    </section>
+
+    <!-- 5. CENTRO ESPACIAL KENNEDY -->
+    <section id="kennedy" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Instalaciones del Centro Espacial Kennedy</h2>
+          <p class="section-subtitle">Recorrido visual por el puerto espacial principal de la NASA en Florida, Estados Unidos.</p>
+        </div>
+      </div>
+      <div class="cards-grid two-cols" id="kennedy-grid"></div>
+    </section>
+
+    <!-- 6. PRÓXIMOS LANZAMIENTOS -->
+    <section id="lanzamientos" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Próximos Lanzamientos</h2>
+          <p class="section-subtitle">Contadores regresivos en tiempo real y detalles técnicos de los próximos despegues espaciales.</p>
+        </div>
+      </div>
+      <div class="launches-list" id="launches-list"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer glass">
+    <p>NASA Space Center Explorer • Aplicación web educativa e interactiva compatible con GitHub Pages.</p>
+    <p class="footer-sub">Fotografías e información basadas en archivos públicos de la NASA y Wikimedia Commons.</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="modal-backdrop" onclick="closeLightbox(event)">
+    <div class="lightbox-content glass" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeLightbox()">&times;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <span id="lightbox-location" class="badge-accent"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details Modal (Missions / Kennedy) -->
+  <div id="detail-modal" class="modal-backdrop" onclick="closeDetailModal(event)">
+    <div class="detail-modal-content glass" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeDetailModal()">&times;</button>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
